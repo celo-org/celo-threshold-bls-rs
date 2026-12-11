@@ -7,7 +7,7 @@
 //!
 //! ```rust
 //! // import the instantiated scheme and the traits for signing and generating keys
-//! use threshold_bls::{
+//! use celo_threshold_bls::{
 //!     schemes::bls12_377::G1Scheme as SigScheme,
 //!     sig::{Scheme, SignatureScheme}
 //! };
@@ -29,7 +29,7 @@
 //!
 //! ```rust
 //! // import the instantiated scheme and the traits for signing and generating keys
-//! use threshold_bls::{
+//! use celo_threshold_bls::{
 //!     schemes::bls12_377::G1Scheme as SigScheme,
 //!     sig::{Scheme, SignatureScheme, BlindScheme}
 //! };
@@ -62,7 +62,7 @@
 //! verified against the public polynomial.
 //!
 //! ```rust
-//! use threshold_bls::{
+//! use celo_threshold_bls::{
 //!     poly::{Poly, Idx},
 //!     schemes::bls12_377::G1Scheme as SigScheme,
 //!     sig::{Scheme, SignatureScheme, ThresholdScheme, Share}
@@ -132,13 +132,13 @@
 //! Before:
 //!
 //! ```rust
-//! use threshold_bls::schemes::bls12_377::G1Scheme as SigScheme;
+//! use celo_threshold_bls::schemes::bls12_377::G1Scheme as SigScheme;
 //! ```
 //!
 //! After:
 //!
 //! ```rust
-//! use threshold_bls::schemes::bls12_377::G2Scheme as SigScheme;
+//! use celo_threshold_bls::schemes::bls12_377::G2Scheme as SigScheme;
 //! ```
 //!
 //! The name says which group holds the public keys; signatures live in the other

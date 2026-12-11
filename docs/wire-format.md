@@ -15,7 +15,7 @@ bincode 1.x with the default configuration: **fixed-width integers,
 little-endian**, no varints, structs encoded field by field in declaration order
 with no padding, sequences prefixed by a `u64` length.
 
-Deserialization goes through `threshold_bls::serialization`, which adds a
+Deserialization goes through `celo_threshold_bls::serialization`, which adds a
 **1 MiB ceiling** (`MAX_DESERIALIZE_BYTES`) so an attacker-supplied length prefix
 cannot make the library allocate arbitrarily. Trailing bytes are **allowed**: a
 value followed by extra bytes deserializes, and the extra bytes are ignored. The

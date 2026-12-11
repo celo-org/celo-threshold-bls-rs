@@ -9,9 +9,8 @@ This is a beta. The API can still change before 0.3.0.
 
 ## Usage
 
-The package is `celo-threshold-bls`; the library it provides is
-`threshold_bls`. Key generation takes an RNG implementing `rand_core` 0.6,
-which `rand` 0.8 provides.
+Key generation takes an RNG implementing `rand_core` 0.6, which `rand` 0.8
+provides.
 
 ```toml
 [dependencies]
@@ -20,7 +19,7 @@ rand = "0.8"
 ```
 
 ```rust
-use threshold_bls::{
+use celo_threshold_bls::{
     schemes::bls12_377::G2Scheme as SigScheme,
     sig::{Scheme, SignatureScheme},
 };

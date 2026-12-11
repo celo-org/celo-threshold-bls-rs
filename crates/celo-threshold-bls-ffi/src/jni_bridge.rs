@@ -2,7 +2,7 @@ use jni::EnvUnowned;
 use jni::objects::{JByteArray, JClass};
 use jni::sys::jboolean;
 
-use threshold_bls::{serialization, sig::SignatureScheme};
+use celo_threshold_bls::{serialization, sig::SignatureScheme};
 
 use crate::*;
 

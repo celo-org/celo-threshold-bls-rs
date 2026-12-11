@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Threshold BLS signatures over BLS12-377, with blind signing (based on
 [eprint 2018/733](https://eprint.iacr.org/2018/733.pdf)) so users can request
 signatures without revealing the message. Two crates: `crates/celo-threshold-bls`
-(the cryptography, published to crates.io; its library is named `threshold_bls`)
-and `crates/celo-threshold-bls-ffi` (the bindings, not published).
+(the cryptography, published to crates.io) and `crates/celo-threshold-bls-ffi`
+(the bindings, not published).
 
 ## Commands
 

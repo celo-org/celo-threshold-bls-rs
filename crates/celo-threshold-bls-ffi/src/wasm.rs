@@ -4,7 +4,7 @@ use wasm_bindgen::prelude::*;
 use rand_chacha::ChaChaRng;
 use rand_core::{RngCore, SeedableRng};
 
-use threshold_bls::{
+use celo_threshold_bls::{
     poly::{Idx as Index, Poly},
     serialization,
     sig::{
