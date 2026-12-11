@@ -9,7 +9,7 @@ Used by the iOS and Android consumers. Build the library and take
 `cross/threshold.h` alongside it:
 
 ```sh
-cargo build --package threshold-bls-ffi --no-default-features --features ffi \
+cargo build --package celo-threshold-bls-ffi --no-default-features --features ffi \
     --target <your target> --release
 ```
 

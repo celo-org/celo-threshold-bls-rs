@@ -1,5 +1,5 @@
 [package]
-name = "threshold-bls-ffi"
+name = "celo-threshold-bls-ffi"
 version = "0.2.0"
 authors = ["Georgios Konstantopoulos <me@gakonst.com>", "Paul Lange <palango@gmx.de>"]
 description = "C, WASM and JNI bindings for threshold BLS signatures over BLS12-377"
@@ -16,7 +16,7 @@ crate-type = ["lib", "cdylib", "staticlib"]
 name = "blind_threshold_bls"
 
 [dependencies]
-threshold-bls = { package = "celo-threshold-bls", path = "../threshold-bls", default-features = false }
+celo-threshold-bls = { path = "../threshold-bls", default-features = false }
 
 rand_core = { version = "0.6", default-features = false }
 rand_chacha = { version = "0.3", default-features = false }

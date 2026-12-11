@@ -289,6 +289,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "celo-threshold-bls-ffi"
+version = "0.2.0"
+dependencies = [
+ "bincode",
+ "celo-threshold-bls",
+ "getrandom 0.2.17",
+ "jni",
+ "rand_chacha",
+ "rand_core 0.6.4",
+ "serde",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1243,20 +1257,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "threshold-bls-ffi"
-version = "0.2.0"
-dependencies = [
- "bincode",
- "celo-threshold-bls",
- "getrandom 0.2.17",
- "jni",
- "rand_chacha",
- "rand_core 0.6.4",
- "serde",
- "wasm-bindgen",
 ]
 
 [[package]]

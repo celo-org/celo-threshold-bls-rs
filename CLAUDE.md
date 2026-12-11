@@ -8,7 +8,8 @@ Threshold BLS signatures over BLS12-377, with blind signing (based on
 [eprint 2018/733](https://eprint.iacr.org/2018/733.pdf)) so users can request
 signatures without revealing the message. Two crates: `crates/threshold-bls`
 (the cryptography, published to crates.io as `celo-threshold-bls`; the library
-is still `threshold_bls`) and `crates/threshold-bls-ffi` (bindings, unpublished).
+is still `threshold_bls`) and `crates/threshold-bls-ffi` (the bindings, package
+`celo-threshold-bls-ffi`, not published).
 
 ## Commands
 
@@ -29,7 +30,7 @@ cargo test -p celo-threshold-bls poly:: # single test / module filter
   the same environment the released libraries are built in. Requires Docker.
 - To exercise one surface on its own, pair the feature with
   `--no-default-features`, e.g.
-  `cargo test -p threshold-bls-ffi --no-default-features --features ffi`.
+  `cargo test -p celo-threshold-bls-ffi --no-default-features --features ffi`.
 - Release artifacts are built by justfile recipes (`just wasm|jvm|android|ios`,
   outputs under `output/`). All but `ios` require Docker (linux/amd64 image);
   `ios` requires a macOS host with Xcode. The toolchain is pinned to Rust 1.99

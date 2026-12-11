@@ -144,7 +144,7 @@ ios: ios-setup
     simulator_archives=()
     for target in {{ ios_device_target }} {{ ios_simulator_targets }}; do
         IPHONEOS_DEPLOYMENT_TARGET={{ ios_deployment_target }} \
-            cargo build --locked --package threshold-bls-ffi --no-default-features {{ cargo_features }} \
+            cargo build --locked --package celo-threshold-bls-ffi --no-default-features {{ cargo_features }} \
                 --target "$target" --release --lib
         if [ "$target" != "{{ ios_device_target }}" ]; then
             simulator_archives+=("{{ target_dir }}/$target/release/{{ lib_name }}.a")
@@ -231,7 +231,7 @@ build-android-target target clang_prefix:
         AR=llvm-ar \
         CARGO_BUILD_RUSTFLAGS="{{ android_rustflags }}" \
         "$linker_var=$clang" \
-        cargo build --locked --package threshold-bls-ffi --no-default-features {{ cargo_features }} \
+        cargo build --locked --package celo-threshold-bls-ffi --no-default-features {{ cargo_features }} \
             --target {{ target }} --release --lib
 
 # The tests also run natively; this recipe exists to run them against the same
@@ -324,7 +324,7 @@ check-abi:
     #!/usr/bin/env bash
     set -euo pipefail
     cross={{ justfile_directory() }}/crates/threshold-bls-ffi/cross
-    cargo build --locked --package threshold-bls-ffi --no-default-features --features ffi --release
+    cargo build --locked --package celo-threshold-bls-ffi --no-default-features --features ffi --release
 
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
