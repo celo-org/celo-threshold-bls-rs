@@ -1,6 +1,6 @@
 # Threshold BLS FFI
 
-Three binding surfaces over `threshold-bls`, each behind its own Cargo feature.
+Three binding surfaces over `celo-threshold-bls`, each behind its own Cargo feature.
 They serve different consumers and are not interchangeable.
 
 ## C bindings (`ffi`)

@@ -38,7 +38,7 @@ typedef struct BlindingFactor BlindingFactor;
 # disappears.
 
 [parse]
-# Leave this false. With parse_deps = true cbindgen walks into threshold-bls and
+# Leave this false. With parse_deps = true cbindgen walks into celo-threshold-bls and
 # panics on the arkworks generics: "G1Curve has 0 params but is being
 # instantiated with 1 values". The opaque wrappers in ffi.rs exist so it never
 # has to look.

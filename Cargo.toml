@@ -2,8 +2,8 @@
 resolver = "2"
 
 members = [
-    "crates/threshold-bls",
-    "crates/threshold-bls-ffi",
+    "crates/celo-threshold-bls",
+    "crates/celo-threshold-bls-ffi",
 ]
 
 # Fields shared by both crates. `rust-version` tracks the toolchain pinned in

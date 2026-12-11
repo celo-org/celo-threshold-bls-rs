@@ -88,15 +88,15 @@ A public polynomial of degree 2 — three coefficients, 296 bytes:
 
 Three checks cover different halves, and it is worth knowing which is which:
 
-- **`crates/threshold-bls/src/test_vectors.rs` is the compatibility gate.** It
+- **`crates/celo-threshold-bls/src/test_vectors.rs` is the compatibility gate.** It
   fixes a seed and pins the resulting keys, signatures, shares, partial
   signatures and polynomial as hex. If an encoding changes, this file fails.
   **Regenerating it to make it pass is how a silent break happens** — the failure
   is the point, and a new value means consumers must migrate.
-- **`crates/threshold-bls-ffi/cross/threshold.h`**, regenerated and diffed by
+- **`crates/celo-threshold-bls-ffi/cross/threshold.h`**, regenerated and diffed by
   `just check-header`, pins the *lengths* the C API works in. It says how big a
   buffer is, not what is in it.
-- **`crates/threshold-bls-ffi/cross/smoke_test.c`**, run by `just check-abi`,
+- **`crates/celo-threshold-bls-ffi/cross/smoke_test.c`**, run by `just check-abi`,
   pins that a C caller can build these layouts and get them back: it concatenates
   partials at `PARTIAL_SIG_LENGTH`, deserializes at the fixed lengths, and checks
   what comes out.

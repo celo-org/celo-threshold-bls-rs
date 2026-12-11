@@ -21,7 +21,7 @@ The package contents under `src/` are generated from the Rust crate in this
 repository and are not checked in. To build them:
 
 ```
-cd crates/threshold-bls-ffi
+cd crates/celo-threshold-bls-ffi
 wasm-pack build --target nodejs -- --features=wasm
 cp pkg/blind* ../../bindings/js/src/
 ```
