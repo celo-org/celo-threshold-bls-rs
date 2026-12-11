@@ -1,6 +1,6 @@
 [package]
 name = "celo-threshold-bls-ffi"
-version = "0.2.0"
+version.workspace = true
 authors = ["Georgios Konstantopoulos <me@gakonst.com>", "Paul Lange <palango@gmx.de>"]
 description = "C, WASM and JNI bindings for threshold BLS signatures over BLS12-377"
 edition.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "celo-threshold-bls"
-version = "0.3.0-beta.1"
+version.workspace = true
 authors = ["nikkolasg", "Paul Lange <palango@gmx.de>"]
 description = "Threshold BLS signatures over BLS12-377, with blind signing"
 keywords = ["bls", "threshold", "signature", "blind-signature", "crypto"]
