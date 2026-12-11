@@ -7,7 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Threshold BLS signatures over BLS12-377, with blind signing (based on
 [eprint 2018/733](https://eprint.iacr.org/2018/733.pdf)) so users can request
 signatures without revealing the message. Two crates: `crates/threshold-bls`
-(the cryptography) and `crates/threshold-bls-ffi` (bindings).
+(the cryptography, published to crates.io as `celo-threshold-bls`; the library
+is still `threshold_bls`) and `crates/threshold-bls-ffi` (bindings, unpublished).
 
 ## Commands
 
@@ -15,7 +16,7 @@ signatures without revealing the message. Two crates: `crates/threshold-bls`
 cargo test --workspace --all-features   # native, works on Apple Silicon
 just lint                               # clippy --all-targets --all-features -D warnings
 just fmt                                # rustfmt check
-cargo test -p threshold-bls poly::      # single test / module filter
+cargo test -p celo-threshold-bls poly:: # single test / module filter
 ```
 
 - CI (`.github/workflows/rust_ci.yml`) runs `cargo nextest run --workspace

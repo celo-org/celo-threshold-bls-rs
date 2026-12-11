@@ -16,7 +16,7 @@ crate-type = ["lib", "cdylib", "staticlib"]
 name = "blind_threshold_bls"
 
 [dependencies]
-threshold-bls = { path = "../threshold-bls", default-features = false }
+threshold-bls = { package = "celo-threshold-bls", path = "../threshold-bls", default-features = false }
 
 rand_core = { version = "0.6", default-features = false }
 rand_chacha = { version = "0.3", default-features = false }

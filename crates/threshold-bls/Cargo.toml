@@ -1,6 +1,6 @@
 [package]
-name = "threshold-bls"
-version = "0.2.0"
+name = "celo-threshold-bls"
+version = "0.3.0-beta.1"
 authors = ["nikkolasg", "Paul Lange <palango@gmx.de>"]
 description = "Threshold BLS signatures over BLS12-377, with blind signing"
 keywords = ["bls", "threshold", "signature", "blind-signature", "crypto"]
@@ -9,8 +9,12 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+readme = "README.md"
 
 [lib]
+# `threshold-bls` on crates.io is an unrelated crate, hence the package name.
+# The library keeps the name code imports: `threshold_bls`.
+name = "threshold_bls"
 crate-type = ["lib"]
 
 [dependencies]
