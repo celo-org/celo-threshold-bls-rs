@@ -269,6 +269,40 @@ dependencies = [
 ]
 
 [[package]]
+name = "celo-threshold-bls"
+version = "0.3.0-beta.1"
+dependencies = [
+ "ark-bls12-377",
+ "ark-ec",
+ "ark-ff",
+ "ark-serialize",
+ "bincode",
+ "blake2s_simd",
+ "hex",
+ "proptest",
+ "rand 0.8.8",
+ "rand_chacha",
+ "rand_core 0.6.4",
+ "serde",
+ "static_assertions",
+ "thiserror",
+]
+
+[[package]]
+name = "celo-threshold-bls-ffi"
+version = "0.3.0-beta.1"
+dependencies = [
+ "bincode",
+ "celo-threshold-bls",
+ "getrandom 0.2.17",
+ "jni",
+ "rand_chacha",
+ "rand_core 0.6.4",
+ "serde",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1223,40 +1257,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "threshold-bls"
-version = "0.2.0"
-dependencies = [
- "ark-bls12-377",
- "ark-ec",
- "ark-ff",
- "ark-serialize",
- "bincode",
- "blake2s_simd",
- "hex",
- "proptest",
- "rand 0.8.8",
- "rand_chacha",
- "rand_core 0.6.4",
- "serde",
- "static_assertions",
- "thiserror",
-]
-
-[[package]]
-name = "threshold-bls-ffi"
-version = "0.2.0"
-dependencies = [
- "bincode",
- "getrandom 0.2.17",
- "jni",
- "rand_chacha",
- "rand_core 0.6.4",
- "serde",
- "threshold-bls",
- "wasm-bindgen",
 ]
 
 [[package]]

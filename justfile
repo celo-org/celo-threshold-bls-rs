@@ -76,7 +76,7 @@ wasm: build-docker-image
         just wasm-pkg)
     trap 'docker rm -f "$cid" >/dev/null' EXIT
     docker start -a "$cid"
-    docker cp "$cid":/app/crates/threshold-bls-ffi/pkg/. {{ output_dir }}/wasm/
+    docker cp "$cid":/app/crates/celo-threshold-bls-ffi/pkg/. {{ output_dir }}/wasm/
 
 # Used by the `wasm` recipe inside the build container and by CI on the host,
 # so both build the package the same way.
@@ -87,12 +87,12 @@ wasm: build-docker-image
 # arrives after the damage. Verified by requiring a version the lockfile does
 # not hold: metadata fails, the passthrough alone does not.
 
-# Build the npm package into crates/threshold-bls-ffi/pkg
+# Build the npm package into crates/celo-threshold-bls-ffi/pkg
 wasm-pkg:
     #!/usr/bin/env bash
     set -euo pipefail
     cargo metadata --locked --format-version 1 > /dev/null
-    cd {{ justfile_directory() }}/crates/threshold-bls-ffi
+    cd {{ justfile_directory() }}/crates/celo-threshold-bls-ffi
     wasm-pack build --target nodejs -- --locked --features=wasm
 
 # Build the JNI shared library into output/jvm
@@ -101,7 +101,7 @@ jvm: build-docker-image
     set -euo pipefail
     mkdir -p {{ output_dir }}/jvm
     cid=$(docker create --platform=linux/amd64 \
-        -w /app/crates/threshold-bls-ffi \
+        -w /app/crates/celo-threshold-bls-ffi \
         {{ image_name }} \
         cargo build --locked --release --features=jvm)
     trap 'docker rm -f "$cid" >/dev/null' EXIT
@@ -140,11 +140,11 @@ android: build-docker-image
 ios: ios-setup
     #!/usr/bin/env bash
     set -euo pipefail
-    cross={{ justfile_directory() }}/crates/threshold-bls-ffi/cross
+    cross={{ justfile_directory() }}/crates/celo-threshold-bls-ffi/cross
     simulator_archives=()
     for target in {{ ios_device_target }} {{ ios_simulator_targets }}; do
         IPHONEOS_DEPLOYMENT_TARGET={{ ios_deployment_target }} \
-            cargo build --locked --package threshold-bls-ffi --no-default-features {{ cargo_features }} \
+            cargo build --locked --package celo-threshold-bls-ffi --no-default-features {{ cargo_features }} \
                 --target "$target" --release --lib
         if [ "$target" != "{{ ios_device_target }}" ]; then
             simulator_archives+=("{{ target_dir }}/$target/release/{{ lib_name }}.a")
@@ -180,7 +180,7 @@ check-ios-xcframework:
         echo "linking for $triple against $3"
         xcrun --sdk "$sdk" swiftc -target "$triple" \
             -I "$slice/Headers" -L "$slice" -lblind_threshold_bls \
-            {{ justfile_directory() }}/crates/threshold-bls-ffi/cross/smoke_test.swift \
+            {{ justfile_directory() }}/crates/celo-threshold-bls-ffi/cross/smoke_test.swift \
             -o "$tmp/smoke_test-$triple"
     }
     link_smoke_test iphoneos arm64-apple-ios{{ ios_deployment_target }} ios-arm64
@@ -231,7 +231,7 @@ build-android-target target clang_prefix:
         AR=llvm-ar \
         CARGO_BUILD_RUSTFLAGS="{{ android_rustflags }}" \
         "$linker_var=$clang" \
-        cargo build --locked --package threshold-bls-ffi --no-default-features {{ cargo_features }} \
+        cargo build --locked --package celo-threshold-bls-ffi --no-default-features {{ cargo_features }} \
             --target {{ target }} --release --lib
 
 # The tests also run natively; this recipe exists to run them against the same
@@ -281,7 +281,7 @@ generate-header:
         echo "need cbindgen {{ cbindgen_version }}, found $have; run: just install-cbindgen" >&2
         exit 1
     fi
-    cd {{ justfile_directory() }}/crates/threshold-bls-ffi
+    cd {{ justfile_directory() }}/crates/celo-threshold-bls-ffi
     cbindgen --output cross/threshold.h
 
 # Compiling matters as much as the diff: a malformed header committed alongside
@@ -291,7 +291,7 @@ generate-header:
 check-header: generate-header
     #!/usr/bin/env bash
     set -euo pipefail
-    inc={{ justfile_directory() }}/crates/threshold-bls-ffi/cross
+    inc={{ justfile_directory() }}/crates/celo-threshold-bls-ffi/cross
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
     printf '#include "threshold.h"\nint main(void){return 0;}\n' > "$tmp/t.c"
@@ -323,8 +323,8 @@ check-header: generate-header
 check-abi:
     #!/usr/bin/env bash
     set -euo pipefail
-    cross={{ justfile_directory() }}/crates/threshold-bls-ffi/cross
-    cargo build --locked --package threshold-bls-ffi --no-default-features --features ffi --release
+    cross={{ justfile_directory() }}/crates/celo-threshold-bls-ffi/cross
+    cargo build --locked --package celo-threshold-bls-ffi --no-default-features --features ffi --release
 
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT

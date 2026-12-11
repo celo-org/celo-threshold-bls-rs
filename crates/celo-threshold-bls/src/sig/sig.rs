@@ -40,8 +40,8 @@ pub trait Scheme: Debug {
 /// ```
 ///  # {
 ///  use rand::prelude::*;
-///  use threshold_bls::{sig::{SignatureScheme, Scheme, G2Scheme}, group::{Element, Point}};
-///  use threshold_bls::curve::bls12377::PairingCurve as PC;
+///  use celo_threshold_bls::{sig::{SignatureScheme, Scheme, G2Scheme}, group::{Element, Point}};
+///  use celo_threshold_bls::curve::bls12377::PairingCurve as PC;
 ///
 ///  let msg = vec![1,9,6,9];
 ///  let (private,public) = G2Scheme::<PC>::keypair(&mut thread_rng());
@@ -72,11 +72,11 @@ pub trait SignatureScheme: Scheme {
 /// ```
 ///  # {
 ///  use rand::prelude::*;
-///  use threshold_bls::{
+///  use celo_threshold_bls::{
 ///     sig::{BlindScheme,SignatureScheme, Scheme, G2Scheme},
 ///     group::{Element, Point}
 ///  };
-///  use threshold_bls::curve::bls12377::PairingCurve as PC;
+///  use celo_threshold_bls::curve::bls12377::PairingCurve as PC;
 ///
 ///  let msg = vec![1,9,6,9];
 ///  let (private,public) = G2Scheme::<PC>::keypair(&mut thread_rng());

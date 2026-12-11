@@ -1,4 +1,4 @@
 target/
 output/
 pkg/
-crates/threshold-bls-ffi/pkg/
+crates/celo-threshold-bls-ffi/pkg/

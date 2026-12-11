@@ -2,20 +2,20 @@
 use rand_chacha::ChaChaRng;
 use rand_core::{RngCore, SeedableRng};
 
-use serde::{Serialize, de::DeserializeOwned};
-use threshold_bls::{
+use celo_threshold_bls::{
     poly::Poly,
     serialization,
     sig::{
         BlindScheme, BlindThresholdScheme, Scheme, Share, SignatureScheme, ThresholdScheme, Token,
     },
 };
+use serde::{Serialize, de::DeserializeOwned};
 
 use crate::*;
 
 // Only the test-only `threshold_keygen` deals in share indices.
 #[cfg(test)]
-use threshold_bls::poly::Idx as Index;
+use celo_threshold_bls::poly::Idx as Index;
 
 /// FFI buffer for passing variable-length data across the C boundary.
 #[repr(C)]
@@ -1220,7 +1220,7 @@ mod tests {
     /// has to reject it.
     #[test]
     fn identity_public_key_verifies_nothing() {
-        use threshold_bls::group::Element;
+        use celo_threshold_bls::group::Element;
 
         let identity = bincode::serialize(&PublicKey::zero()).unwrap();
         assert_eq!(identity.len(), PUBKEY_LEN);
@@ -1289,7 +1289,7 @@ mod tests {
     // say so and the read ran off the end of their allocation.
     #[test]
     fn deserialization_rejects_a_wrong_length_buffer() {
-        use threshold_bls::group::Element;
+        use celo_threshold_bls::group::Element;
 
         let seed = b"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         let mut keypair = MaybeUninit::<*mut Keypair>::uninit();

@@ -1,6 +1,6 @@
 # Threshold BLS FFI
 
-Three binding surfaces over `threshold-bls`, each behind its own Cargo feature.
+Three binding surfaces over `celo-threshold-bls`, each behind its own Cargo feature.
 They serve different consumers and are not interchangeable.
 
 ## C bindings (`ffi`)
@@ -9,7 +9,7 @@ Used by the iOS and Android consumers. Build the library and take
 `cross/threshold.h` alongside it:
 
 ```sh
-cargo build --package threshold-bls-ffi --no-default-features --features ffi \
+cargo build --package celo-threshold-bls-ffi --no-default-features --features ffi \
     --target <your target> --release
 ```
 

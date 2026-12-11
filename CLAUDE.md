@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Threshold BLS signatures over BLS12-377, with blind signing (based on
 [eprint 2018/733](https://eprint.iacr.org/2018/733.pdf)) so users can request
-signatures without revealing the message. Two crates: `crates/threshold-bls`
-(the cryptography) and `crates/threshold-bls-ffi` (bindings).
+signatures without revealing the message. Two crates: `crates/celo-threshold-bls`
+(the cryptography, published to crates.io) and `crates/celo-threshold-bls-ffi`
+(the bindings, not published).
 
 ## Commands
 
@@ -15,20 +16,20 @@ signatures without revealing the message. Two crates: `crates/threshold-bls`
 cargo test --workspace --all-features   # native, works on Apple Silicon
 just lint                               # clippy --all-targets --all-features -D warnings
 just fmt                                # rustfmt check
-cargo test -p threshold-bls poly::      # single test / module filter
+cargo test -p celo-threshold-bls poly:: # single test / module filter
 ```
 
 - CI (`.github/workflows/rust_ci.yml`) runs `cargo nextest run --workspace
   --all-features`, then `cargo test --doc` as a second step. nextest does not
   run doctests, so anything that only executes under plain `cargo test` — the
-  doctests in `threshold-bls/src/lib.rs` and `sig/sig.rs` — needs that step to
+  doctests in `celo-threshold-bls/src/lib.rs` and `sig/sig.rs` — needs that step to
   be covered.
 - `just test` (and `just test-cached`, which adds cargo/target cache volumes)
   runs `cargo test --features wasm` inside the linux/amd64 Docker build image —
   the same environment the released libraries are built in. Requires Docker.
 - To exercise one surface on its own, pair the feature with
   `--no-default-features`, e.g.
-  `cargo test -p threshold-bls-ffi --no-default-features --features ffi`.
+  `cargo test -p celo-threshold-bls-ffi --no-default-features --features ffi`.
 - Release artifacts are built by justfile recipes (`just wasm|jvm|android|ios`,
   outputs under `output/`). All but `ios` require Docker (linux/amd64 image);
   `ios` requires a macOS host with Xcode. The toolchain is pinned to Rust 1.99
@@ -43,7 +44,7 @@ cargo test -p threshold-bls poly::      # single test / module filter
 
 ## Architecture
 
-`threshold-bls` is a tower of traits, generic over the curve:
+`celo-threshold-bls` is a tower of traits, generic over the curve:
 
 - `group.rs` — the algebra layer: `Element`, `Scalar`, `Point`, and
   `PairingCurve` traits. Everything above is written against these.
@@ -65,7 +66,7 @@ cargo test -p threshold-bls poly::      # single test / module filter
   pre-instantiated entry points; the names say which group holds public keys
   (signatures live in the other group).
 
-`threshold-bls-ffi` fixes the scheme to `G2Scheme` (public keys 96 bytes on
+`celo-threshold-bls-ffi` fixes the scheme to `G2Scheme` (public keys 96 bytes on
 G2, signatures 48 bytes on G1); the byte-length constants live in its
 `lib.rs`.
 
@@ -86,7 +87,7 @@ repo.
 
 ## Who consumes which binding
 
-`crates/threshold-bls-ffi` exposes three separate surfaces, gated by Cargo
+`crates/celo-threshold-bls-ffi` exposes three separate surfaces, gated by Cargo
 feature. They serve different consumers and are not interchangeable.
 
 - **`ffi` (C ABI, `src/ffi.rs` + `cross/threshold.h`)** — iOS and Android.

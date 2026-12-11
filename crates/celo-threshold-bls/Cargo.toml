@@ -1,6 +1,6 @@
 [package]
-name = "threshold-bls"
-version = "0.2.0"
+name = "celo-threshold-bls"
+version.workspace = true
 authors = ["nikkolasg", "Paul Lange <palango@gmx.de>"]
 description = "Threshold BLS signatures over BLS12-377, with blind signing"
 keywords = ["bls", "threshold", "signature", "blind-signature", "crypto"]
@@ -9,6 +9,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+readme = "README.md"
 
 [lib]
 crate-type = ["lib"]
@@ -16,7 +17,7 @@ crate-type = ["lib"]
 [dependencies]
 rand_core = { version = "0.6", default-features = false }
 rand = "0.8"
-serde = {version = "1", features = ["derive"] }
+serde = {version = "1.0.184", features = ["derive"] }
 
 # bls12_377
 ark-bls12-377 = { version = "0.6.0" }
@@ -25,7 +26,7 @@ ark-ff = { version = "0.6.0", features = [ "std" ] }
 ark-ec = { version = "0.6.0", features = [ "std" ] }
 blake2s_simd = "1.0"
 thiserror = "2.0"
-bincode = "1.2"
+bincode = "1.3"
 
 [dev-dependencies]
 proptest = "1.0.0"

@@ -34,7 +34,7 @@ runs:
     - name: Check the exported declarations are unchanged
       shell: bash
       run: |
-        decls=crates/threshold-bls-ffi/pkg/blind_threshold_bls.d.ts
+        decls=crates/celo-threshold-bls-ffi/pkg/blind_threshold_bls.d.ts
         grep -q '^export class Keypair {' "$decls"
         grep -qF 'export function keygen(seed: Uint8Array | number[]): Keypair;' "$decls"
         ! grep -q 'WasmKeypair' "$decls"
@@ -45,7 +45,7 @@ runs:
       shell: bash
       run: |
         mkdir -p bindings/js/src
-        cp crates/threshold-bls-ffi/pkg/blind* bindings/js/src/
+        cp crates/celo-threshold-bls-ffi/pkg/blind* bindings/js/src/
         cd bindings/js
         npm ci
         npm test
