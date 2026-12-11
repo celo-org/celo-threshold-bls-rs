@@ -36,7 +36,7 @@ runs:
       run: |
         decls=crates/threshold-bls-ffi/pkg/blind_threshold_bls.d.ts
         grep -q '^export class Keypair {' "$decls"
-        grep -q 'export function keygen(seed: Uint8Array): Keypair;' "$decls"
+        grep -qF 'export function keygen(seed: Uint8Array | number[]): Keypair;' "$decls"
         ! grep -q 'WasmKeypair' "$decls"
     - uses: actions/setup-node@v7
       with:
