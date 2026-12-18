@@ -40,7 +40,8 @@ runs:
         ! grep -q 'WasmKeypair' "$decls"
     - uses: actions/setup-node@v7
       with:
-        node-version: 26
+        # Earlier Node 26 releases are affected by CVE-2026-143945.
+        node-version: '26.15.1'
     - name: Run wasm package tests
       shell: bash
       run: |
